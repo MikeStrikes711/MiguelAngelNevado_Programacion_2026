@@ -190,7 +190,7 @@ public class App
             }
         }
 
-        // MOSTRAR TOTAL DE LAS SUCURSALES
+        // Las cantidades totales de cada artículo vendido (sumando todas las sucursales).
         for (int i = 0; i < totalSucursales.length; i++)
         {
             for (int j = 0; j < totalSucursales[i].length; j++)
@@ -199,6 +199,14 @@ public class App
             }
             System.out.println();
         }
+
+        // La cantidad total de artículos vendidos en la **sucursal 2**.
+        double totalSucursal2 = sucursales[1][0];
+        for (int i = 0; i < sucursales.length; i++)
+        {
+             totalSucursal2 += sucursales[1][i];
+        }
+        System.out.println("En la sucursal 2 hay " + totalSucursal2 + " productos");
     }
 }
  
