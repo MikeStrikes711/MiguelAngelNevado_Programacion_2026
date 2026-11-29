@@ -9,7 +9,8 @@ public class App
     {
         //ejercicio1();
         //ejercicio2();
-        ejercicio3();
+        //ejercicio3();
+        ejercicio4();
     }
 
     // EJERCICIO 1
@@ -207,6 +208,67 @@ public class App
              totalSucursal2 += sucursales[1][i];
         }
         System.out.println("En la sucursal 2 hay " + totalSucursal2 + " productos");
+    }
+
+    // EJERCICIO 4
+    // Crear un programa de ordenador para gestionar los resultados de la **quiniela de
+    // fútbol**. Para ello vamos a utilizar dos tablas (matrices) de 15 filas (una por
+    // partido):
+    //      - `equipos`: Una tabla de cadenas de texto de 15x2 donde se guarda el nombre del
+    //          equipo local y el visitante de cada partido.
+    //      - `resultados`: Una tabla de enteros de 15x2 donde se guardan los goles de cada
+    //          equipo. La primera columna corresponde al equipo local y la segunda al visitante.
+    // El programa irá pidiendo por teclado los nombres de los equipos de cada uno de los
+    // 15 partidos y el resultado (goles del equipo 1 y goles del equipo 2). A
+    // continuación, se imprimirá la quiniela completa de esa jornada de forma clara y
+    // ordenada.
+    public static void ejercicio4()
+    {
+        String[][] equipos = new String[2][15];
+        int[][] resultados = new int[2][15]; // COLUMNA 0 = equipo local - COLUMNA 1 = equipo visitante
+        for (int i = 0; i < 15; i++)
+        {
+            for  (int j = 0; j < equipos.length; j++)
+            {
+                System.out.println("Introduce el nombre del equipo " + (j+1) + " que jugó el partido " + (i+1));
+                equipos[j][i] = keyboard.nextLine();
+                System.out.println("Cuantos goles ha marcado el " + equipos[j][i] + " en el partido " + (i+1));
+                resultados[j][i] = keyboard.nextInt();
+                keyboard.nextLine();
+            }
+        }
+
+        boolean vs = false;
+        System.out.println();
+        System.out.println("Partidos y equipos");
+        for (int i = 0; i < equipos.length; i++)
+        {
+            for (int j = 0; j < equipos[i].length; j++)
+            {
+                System.out.print(equipos[i][j] + "\t\t");
+            }
+            System.out.println();
+            if (!vs)
+            {
+                for (int e = 0; e < equipos[i].length;e++)
+                {
+                        System.out.print("VS" + "\t\t");
+                }
+            }
+            System.out.println();
+            vs = true;
+        }
+        
+        System.out.println("Resultados de la quiniela");
+        for (int i = 0; i < equipos.length; i++)
+        {
+            for (int j = 0; j < equipos[i].length; j++)
+            {
+                System.out.print(resultados[i][j] + "\t\t");
+            }
+            System.out.println();
+        }
+
     }
 }
  
