@@ -8,7 +8,8 @@ public class App
     public static void main(String[] args) throws Exception 
     {
         //ejercicio1();
-        ejercicio2();
+        //ejercicio2();
+        ejercicio3();
     }
 
     // EJERCICIO 1
@@ -93,6 +94,27 @@ public class App
 
         System.out.println(Arrays.toString(array));
         System.out.println(Arrays.toString(array2));
+    }
+
+    // EJERCICIO 3
+    // Crea un array de 20 elementos, inicialmente vacío. El programa pedirá al usuario
+    // que introduzca números por teclado. La mecánica es la siguiente:
+    //      * Cada nuevo número introducido se colocará en la **posición 0** del array.
+    //      * Esto obliga a que todos los elementos que ya estaban en el array se **desplacen
+    //        una posición a la derecha**.
+    // Cuando el usuario introduzca el número `0`, el programa finalizará y mostrará el
+    // contenido útil del array (todos los números que se han introducido).
+    // **Ejemplo de ejecución:**
+    //      0. Estado inicial: Array vacío `[0, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
+    //      1. Introduces `5` -> Array: `[5, 0, 0, 0, 0, 0, 0, 0, 0, 0]`
+    //      2. Introduces `12` -> Array: `[12, 5, 0, 0, 0, 0, 0, 0, 0, 0]` (el 5 se desplaza a
+    //         la derecha)
+    //      3. Introduces `8` -> Array: `[8, 12, 5, 0, 0, 0, 0, 0, 0, 0]` (el 12 y el 5 se
+    //         desplazan)
+    //      4. Introduces `0` -> Fin. El programa muestra: `[8, 12, 5, 0, 0, 0, 0, 0, 0, 0]`
+    public static void ejercicio3()
+    {
+
     }
 }
  
