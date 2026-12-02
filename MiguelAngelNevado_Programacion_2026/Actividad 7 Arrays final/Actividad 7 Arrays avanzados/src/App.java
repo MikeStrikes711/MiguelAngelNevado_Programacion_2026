@@ -7,7 +7,8 @@ public class App
     static Scanner keyboard = new Scanner(System.in);
     public static void main(String[] args) throws Exception 
     {
-        ejercicio1();
+        //ejercicio1();
+        ejercicio2();
     }
 
     // EJERCICIO 1
@@ -47,6 +48,51 @@ public class App
             }
             System.out.println();
         }
+    }
+
+    // EJERCICIO 2
+    // Crea un programa que haga lo siguiente:
+    //  1. Pide al usuario un tamaño para un array de números.                              [HECHO]
+    //  2. Rellena el array con números aleatorios entre 1 y 300.                           [HECHO]
+    //  3. Pide al usuario que introduzca un **dígito** (de 0 a 9).                         [HECHO]
+    //  4. Busca en el array todos los números que **acaben en ese dígito**
+    //     y guárdalos en un nuevo array.                                                   [HECHO]
+    //  5. Finalmente, muestra el array con los números encontrados.
+    //     Por ejemplo, si el usuario elige el dígito `5`, el programa
+    //     podría encontrar números como `25`, `155`, `85`, etc.                            [HECHO]
+    public static void ejercicio2()
+    {
+        System.out.println("Introduce el tamaño del array que vamos crear");
+        int tamano = keyboard.nextInt();
+        int[] array = new int[tamano];
+        int[] array2 = new int[0];
+        for (int i = 0; i < array.length; i++)
+        {
+            array[i] = random.nextInt(300)+1;
+        }
+        System.out.println("Introduce un número del 0-9");
+        int numero = keyboard.nextInt();
+        if (numero > 9 || numero < 0)
+        {
+            System.out.println("Número no válido");
+        }
+        else
+        {
+            int aux = 0;
+            // Busca en el array todos los números que acaben en ese dígito.
+            for (int i = 0; i < array.length; i++)
+            {
+                if (array[i]%10 == numero)
+                {
+                    array2 = Arrays.copyOf(array2, array2.length+1);
+                    array2[aux] = array[i];
+                    aux++;
+                }
+            }
+        }
+
+        System.out.println(Arrays.toString(array));
+        System.out.println(Arrays.toString(array2));
     }
 }
  
