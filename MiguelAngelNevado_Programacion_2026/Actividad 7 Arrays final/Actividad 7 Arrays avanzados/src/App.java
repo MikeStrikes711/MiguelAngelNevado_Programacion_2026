@@ -114,7 +114,19 @@ public class App
     //      4. Introduces `0` -> Fin. El programa muestra: `[8, 12, 5, 0, 0, 0, 0, 0, 0, 0]`
     public static void ejercicio3()
     {
-
+        int[] array = new int[20];
+        int contador = 0;
+        for (int i = 0; i < array.length; i++)
+        {
+            int numero = keyboard.nextInt();
+            for (int j = contador; j > 0; j--)
+            {
+                array[j] = array[j - 1];
+            }
+            array[0] = numero;
+            contador++;
+            System.out.println(Arrays.toString(array));
+        }
     }
 }
  
