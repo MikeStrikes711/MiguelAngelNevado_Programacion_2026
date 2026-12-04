@@ -7,9 +7,9 @@ public class App
     static Scanner keyboard = new Scanner(System.in);
     public static void main(String[] args) throws Exception 
     {
-        //ejercicio1();
+        ejercicio1();
         //ejercicio2();
-        ejercicio3();
+        //ejercicio3();
     }
 
     // EJERCICIO 1
@@ -25,25 +25,25 @@ public class App
     public static void ejercicio1()
     {
         int[][] matriz = new int[5][6];
-        for (int i = 0; i < 4; i++)
+        for (int i = 0; i < matriz.length-1; i++)
         {
-            for (int j = 0; j < 5; j++)
+            for (int j = 0; j < matriz[i].length-1; j++)
             {
                 int num = random.nextInt(10);
                 // Genera un número aleatorio entre 0 y 9
                 matriz[i][j] = num;
                 // Acumulamos en la última columna de esta fila (suma de la fila)
-                matriz[i][5] += num;  
+                matriz[i][matriz[i].length-1] += num;  
                 // Acumulamos en la última fila de esta columna (suma de la columna)
-                matriz[4][j] += num;  
+                matriz[matriz.length-1][j] += num;  
                 // Acumulamos en la esquina inferior derecha (suma total)
-                matriz[4][5] += num;
+                matriz[matriz.length-1][matriz[i].length-1] += num;
             }
         } 
 
-        for (int i = 0; i < 5; i++)
+        for (int i = 0; i < matriz.length; i++)
         {
-            for (int j = 0; j < 6; j++)
+            for (int j = 0; j < matriz[i].length; j++)
             {
                 System.out.print(matriz[i][j] + "\t");
             }
